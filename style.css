@@ -1,0 +1,303 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#e9e9e9;
+  color:#333;
+}
+
+/* ===== BARRE DU HAUT ===== */
+.topbar{
+  background:#2b2b2b;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  position:relative;
+  font-size:20px;
+}
+
+.burger{
+  position:absolute;
+  left:15px;
+  font-size:22px;
+  cursor:pointer;
+  display:none;
+}
+
+#menu-toggle{
+  display:none;
+}
+
+/* ===== NAVBAR BLEUE ===== */
+.navbar{
+  background:#1e3a4a;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 20px;
+  max-width:1200px;
+  margin:15px auto 0;
+}
+
+.navbar .logo{
+  font-size:18px;
+}
+
+.navbar nav{
+  display:flex;
+  gap:25px;
+}
+
+.navbar nav a{
+  color:#a8b6bf;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.navbar nav a.active{
+  color:#fff;
+  font-weight:bold;
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:15px;
+  display:grid;
+  grid-template-columns:200px 1fr 280px;
+  gap:15px;
+  align-items:start;
+}
+
+/* ===== SIDEBAR GAUCHE ===== */
+.sidebar-left{
+  background:#fff;
+  padding:15px;
+  border-radius:3px;
+}
+
+.sidebar-left ul{
+  list-style:none;
+}
+
+.sidebar-left li{
+  padding:8px 10px;
+  font-size:13px;
+  cursor:pointer;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.sidebar-left li.active{
+  background:#f1f1f1;
+  font-weight:bold;
+  border-left:3px solid #333;
+}
+
+.sidebar-left li:hover{
+  background:#f5f5f5;
+}
+
+/* ===== FEED CENTRE ===== */
+.post{
+  background:#fff;
+  border-radius:3px;
+  overflow:hidden;
+}
+
+.post-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+}
+
+.post-header.no-padding{
+  padding:0;
+}
+
+.avatar{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#7ec8c8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.post-header b{
+  font-size:14px;
+}
+
+.post-header small{
+  color:#999;
+  font-size:11px;
+  display:block;
+}
+
+.post-img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  display:block;
+}
+
+.post-text{
+  padding:14px;
+  font-size:13px;
+  line-height:1.6;
+  color:#444;
+}
+
+.post-text p{
+  margin-bottom:12px;
+}
+
+.post-footer{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 14px;
+  border-top:1px solid #eee;
+  font-size:12px;
+  color:#888;
+}
+
+/* ===== COLONNE DROITE ===== */
+.right-col{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.mini-post{
+  background:#fff;
+  padding:14px;
+  border-radius:3px;
+}
+
+.mini-post p{
+  font-size:12px;
+  line-height:1.6;
+  color:#444;
+  margin-top:10px;
+}
+
+.suggestion h3{
+  font-size:13px;
+  margin-bottom:10px;
+  border-bottom:1px solid #333;
+  padding-bottom:8px;
+}
+
+.suggest-card{
+  background:#fff;
+  display:flex;
+  gap:12px;
+  padding:12px;
+  border-radius:3px;
+  margin-bottom:10px;
+}
+
+.suggest-card .thumb{
+  width:55px;
+  height:55px;
+  background:#ddd;
+  flex-shrink:0;
+}
+
+.suggest-card b{
+  font-size:13px;
+}
+
+.suggest-card small{
+  color:#888;
+  font-size:11px;
+  display:block;
+  margin:3px 0;
+}
+
+.suggest-card a{
+  color:#4a90e2;
+  font-size:11px;
+  text-decoration:none;
+}
+
+/* ===== TABLETTE ===== */
+@media(max-width:1000px){
+  .container{
+    grid-template-columns:180px 1fr;
+  }
+  .right-col{
+    grid-column:1 / -1;
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+  .right-col .mini-post{
+    flex:1;
+    min-width:280px;
+  }
+  .right-col .suggestion{
+    flex:1;
+    min-width:280px;
+  }
+}
+
+/* ===== TÉLÉPHONE ===== */
+@media(max-width:700px){
+  .burger{
+    display:block;
+  }
+  .navbar{
+    margin:0;
+    padding:10px 15px;
+    flex-direction:column;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .navbar nav{
+    flex-wrap:wrap;
+    gap:15px;
+  }
+  .navbar .logo{
+    width:100%;
+    text-align:center;
+    font-size:18px;
+  }
+  .container{
+    grid-template-columns:1fr;
+    padding:10px;
+  }
+  .sidebar-left{
+    display:none;
+  }
+  #menu-toggle:checked ~ .container .sidebar-left{
+    display:block;
+  }
+  .post-img{
+    height:260px;
+  }
+  .right-col{
+    flex-direction:column;
+  }
+  .topbar{
+    font-size:18px;
+  }
+}
